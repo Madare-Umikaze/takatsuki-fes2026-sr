@@ -31,7 +31,7 @@ if (!START_DATE) {
   throw new Error("START_DATE is not defined");
 }
   */
-const startDate = new Date("2026-05-30T00:00:00+09:00");
+const startDate = new Date("2026-05-31T00:00:00+09:00");
 const endDate = new Date("2026-05-31T17:00:00+09:00");
 // スタンプ地点情報（仮データ）
 const stampPoints: Record<
@@ -45,12 +45,8 @@ const stampPoints: Record<
   }
 > = {
   1: {
-    lat: 34.79097495636037,
-    lng: 135.45429745872238,
-    /*
     lat: 34.87818442575072, 
     lng: 135.57615190676373,
-    */
     password: process.env.QR_PASSWORD1,
     expiredAt: endDate,
     availableAt: startDate,
