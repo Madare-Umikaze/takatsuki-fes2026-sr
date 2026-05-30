@@ -25,7 +25,7 @@ const stampNames = {
   2: "D棟前広場",
   3: "B棟",
   4: "E棟",
-  5: "L棟 生協",
+  5: "L棟",
 };
 
 export default function DashboardPage() {
