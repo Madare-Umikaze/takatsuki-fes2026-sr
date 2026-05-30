@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image26_5.png",
         width: 1200,
         height: 1200,
         alt: "高槻キャンパス祭 2026",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "高槻キャンパス祭 2026",
     description: "高槻祭スタンプ企画",
-    images: ["/og-image.png"],
+    images: ["/og-image26_5.png"],
   },
 };
 
