@@ -6,8 +6,11 @@
     "dev": "next dev",
     "postinstall": "npx prisma generate",
     "build": "npx prisma generate && next build",
+    "db:generate": "prisma generate",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

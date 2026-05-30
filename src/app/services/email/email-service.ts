@@ -44,7 +44,7 @@ export class EmailService {
       console.log("Gmail APIサービス初期化完了");
     } else {
       console.warn(
-        "Gmail APIの設定が不足しています: client_secret_*.json と GMAIL_REFRESH_TOKEN を確認してください",
+        "Gmail APIの設定が不足しています: GMAIL_CLIENT_ID/GMAIL_CLIENT_SECRET または GMAIL_CLIENT_SECRET_JSON と GMAIL_REFRESH_TOKEN を確認してください",
       );
     }
   }
@@ -83,22 +83,51 @@ export class EmailService {
     clientId?: string;
     clientSecret?: string;
   } {
-    const credentialsFile =
+    if (process.env.GMAIL_CLIENT_ID && process.env.GMAIL_CLIENT_SECRET) {
+      return {
+        clientId: process.env.GMAIL_CLIENT_ID,
+        clientSecret: process.env.GMAIL_CLIENT_SECRET,
+      };
+    }
+
+    if (process.env.GMAIL_CLIENT_SECRET_JSON) {
+      return this.parseOAuthClientCredentials(process.env.GMAIL_CLIENT_SECRET_JSON);
+    }
+
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        "Gmail APIの設定が見つかりません: GMAIL_CLIENT_ID/GMAIL_CLIENT_SECRET または GMAIL_CLIENT_SECRET_JSON を設定してください",
+      );
+      return {};
+    }
+
+    const credentialsPath = path.join(
+      process.cwd(),
       process.env.GMAIL_CLIENT_SECRET_FILE ||
-      EmailService.defaultCredentialsFile;
-    const credentialsPath = path.isAbsolute(credentialsFile)
-      ? credentialsFile
-      : path.join(process.cwd(), credentialsFile);
+        EmailService.defaultCredentialsFile,
+    );
 
     if (!existsSync(credentialsPath)) {
       console.error(
-        `Gmail APIのOAuthクライアントJSONが見つかりません: ${credentialsPath}`,
+        `Gmail APIの設定が見つかりません: GMAIL_CLIENT_ID/GMAIL_CLIENT_SECRET または OAuth JSON (${credentialsPath}) を設定してください`,
       );
       return {};
     }
 
     try {
-      const credentials = JSON.parse(readFileSync(credentialsPath, "utf8")) as {
+      return this.parseOAuthClientCredentials(readFileSync(credentialsPath, "utf8"));
+    } catch (error) {
+      console.error("Gmail APIのOAuthクライアントJSONを読み込めません:", error);
+      return {};
+    }
+  }
+
+  private parseOAuthClientCredentials(json: string): {
+    clientId?: string;
+    clientSecret?: string;
+  } {
+    try {
+      const credentials = JSON.parse(json) as {
         web?: { client_id?: string; client_secret?: string };
         installed?: { client_id?: string; client_secret?: string };
       };
@@ -109,7 +138,7 @@ export class EmailService {
         clientSecret: oauthClient?.client_secret,
       };
     } catch (error) {
-      console.error("Gmail APIのOAuthクライアントJSONを読み込めません:", error);
+      console.error("Gmail APIのOAuthクライアントJSONを解析できません:", error);
       return {};
     }
   }

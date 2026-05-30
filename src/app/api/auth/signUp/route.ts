@@ -5,6 +5,7 @@ import { z } from "zod";
 import { sendWelcomeEmail } from "@/app/services/email/notification";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const signupValideate = z.object({
   name: z.string().min(2, "名前は2文字以上である必要があります"),

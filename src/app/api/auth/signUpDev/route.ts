@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { sendWelcomeEmail } from '@/app/services/email/notification';
 
 export const dynamic = 'force-dynamic'
+export const runtime = "nodejs";
 
 /*
 * 

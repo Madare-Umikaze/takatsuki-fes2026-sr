@@ -3,6 +3,7 @@ import client from "@/app/lib/prisma"
 // import { error } from "console"
 
 export const dynamic = 'force-dynamic'
+export const runtime = "nodejs";
 
 export async function GET() {
     try {

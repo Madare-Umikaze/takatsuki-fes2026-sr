@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendGiftEmail } from "@/app/services/email/giftMail";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 export async function POST(req: NextRequest) {
   try {
     const users = await req.json();

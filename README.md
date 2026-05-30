@@ -39,6 +39,30 @@ npm ci # エラーがでたら npm audit fix
 npx prisma generate
 ```
 
+### Vercel + Supabase へのデプロイ
+
+本番は Vercel の Node.js Runtime + Supabase Postgres を前提にしています。`src/app/api/**/route.ts` は Prisma / Gmail API / bcrypt を使うため、明示的に `runtime = "nodejs"` を指定しています。`src/middleware.ts` だけは Next.js/Vercel の仕様で Edge Runtime です。
+
+Supabase の接続文字列は以下のように設定してください。
+
+```env
+DATABASE_URL="postgresql://postgres.PROJECT_REF:PASSWORD@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+DIRECT_URL="postgresql://postgres:PASSWORD@db.PROJECT_REF.supabase.co:5432/postgres"
+```
+
+- `DATABASE_URL`: Vercel の通常実行用。Supabase の Pooler URL を入れます。
+- `DIRECT_URL`: Prisma migration 用。Supabase の Direct connection URL を入れます。
+
+Vercel の Environment Variables には `.env.example` の値を登録してください。最低限必要なのは `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `QR_PASSWORD1`〜`QR_PASSWORD5`, `NEXT_PUBLIC_ADMIN_EMAIL` です。メール送信も使う場合は `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `EMAIL_FROM`, `CONTACT_EMAIL` を追加します。OAuth JSON をそのまま登録したい場合は `GMAIL_CLIENT_SECRET_JSON` も使えます。
+
+初回またはDB変更後は、ローカルで本番DB向けの環境変数を設定してから migration を反映します。
+
+```sh
+npm run db:migrate:deploy
+```
+
+その後 Vercel にデプロイします。Vercel 側の build command は `npm run build` で、ビルド時に `prisma generate` が実行されます。
+
 ローカル環境で実行する場合（おすすめ）
 
 ```sh

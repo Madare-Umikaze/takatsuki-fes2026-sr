@@ -7,6 +7,7 @@ import { authOptions } from "@/app/lib/nextAuth";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const R = 6371e3; // 地球半径（メートル）
 
