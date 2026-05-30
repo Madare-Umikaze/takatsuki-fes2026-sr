@@ -45,8 +45,12 @@ const stampPoints: Record<
   }
 > = {
   1: {
+    lat: 34.79097495636037,
+    lng: 135.45429745872238,
+    /*
     lat: 34.87818442575072, 
     lng: 135.57615190676373,
+    */
     password: process.env.QR_PASSWORD1,
     expiredAt: endDate,
     availableAt: startDate,
