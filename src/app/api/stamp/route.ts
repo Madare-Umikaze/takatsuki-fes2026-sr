@@ -152,9 +152,8 @@ export async function POST(req: Request) {
     // }
     //有効な時間かチェック
     const now = new Date();
-    console.log(now);
     if (now <= startDate || now >= endDate) {
-      return NextResponse.json({ message: "Out of time", status: 400 });
+      return NextResponse.json({ message: "Out of time", status: 400, now });
     }
     // 有効なstampIdかチェック
     if (![1, 2, 3, 4, 5].includes(stampId)) {
