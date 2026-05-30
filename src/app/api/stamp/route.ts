@@ -29,7 +29,7 @@ const START_DATE = process.env.START_DATE;
 if (!START_DATE) {
   throw new Error("START_DATE is not defined");
 }
-const startDate = new Date(`${START_DATE}`);
+const startDate = new Date("2026-05-30T17:00:00");
 const endDate = new Date("2026-05-31T17:00:00");
 // スタンプ地点情報（仮データ）
 const stampPoints: Record<
