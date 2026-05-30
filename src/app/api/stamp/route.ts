@@ -25,10 +25,12 @@ function getDistance(
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/*
 const START_DATE = process.env.START_DATE;
 if (!START_DATE) {
   throw new Error("START_DATE is not defined");
 }
+  */
 const startDate = new Date("2026-05-30T17:00:00");
 const endDate = new Date("2026-05-31T17:00:00");
 // スタンプ地点情報（仮データ）
@@ -150,6 +152,7 @@ export async function POST(req: Request) {
     // }
     //有効な時間かチェック
     const now = new Date();
+    console.log(now);
     if (now <= startDate || now >= endDate) {
       return NextResponse.json({ message: "Out of time", status: 400 });
     }
