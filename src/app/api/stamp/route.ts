@@ -31,8 +31,8 @@ if (!START_DATE) {
   throw new Error("START_DATE is not defined");
 }
   */
-const startDate = new Date("2026-05-30T17:00:00");
-const endDate = new Date("2026-05-31T17:00:00");
+const startDate = new Date("2026-05-30T00:00:00+09:00");
+const endDate = new Date("2026-05-31T17:00:00+09:00");
 // スタンプ地点情報（仮データ）
 const stampPoints: Record<
   number,
