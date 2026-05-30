@@ -69,13 +69,11 @@ export default function ScanPage() {
           }),
         });
         const res = await stampRes.json();
-      
         if (res.status === 200) {
           setSuccess(true);
           setMessage('スタンプが記録されました！');
         } else {
           setMessage(`スタンプ記録に失敗しました:${res.message}`);
-          console.log(`{res.message}`);
         }
       } catch (err) {
         console.error(err);
