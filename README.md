@@ -25,7 +25,7 @@
 .env作成は.env.exampleを参考にしてください
 
 ```sh
-git clone git@github.com:fuji-byte/StampRally.git
+git clone git@github.com:Madare-Umikaze/takatsuki-fes2026-sr.git
 
 cd StampRally
 

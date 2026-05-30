@@ -29,7 +29,7 @@ export default function DashboardHeader() {
       className="shadow-sm"
       sx={{
         backgroundColor: '#fef9fb',
-        color: '#ec3b83'
+        color: '#3b58ec'
       }}
     >
       <Toolbar className="justify-between">

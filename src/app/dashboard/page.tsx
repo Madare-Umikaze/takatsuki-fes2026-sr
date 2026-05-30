@@ -21,11 +21,11 @@ import { Session } from "inspector/promises";
 
 // スタンプ名のみの情報（表示用）
 const stampNames = {
-  1: "KUシンフォニーホール",
-  2: "凛風館1F",
-  3: "凛風館4F",
-  4: "悠久の庭",
-  5: "千里庵",
+  1: "C棟",
+  2: "D棟前広場",
+  3: "B棟",
+  4: "E棟",
+  5: "L棟",
 };
 
 export default function DashboardPage() {
@@ -69,7 +69,7 @@ export default function DashboardPage() {
   if (status === "loading" || loading == true) {
     return (
       <Box className="flex justify-center items-center min-h-screen">
-        <CircularProgress sx={{ color: "#ff1493" }} />
+        <CircularProgress sx={{ color: "#2dacf6" }} />
         <Typography className="ml-3 text--600">読み込み中...</Typography>
       </Box>
     );
@@ -109,7 +109,7 @@ export default function DashboardPage() {
         >
           <Box className="flex items-center justify-between">
             <Box>
-              <div className="text-sm mb-2">2026文化フェスティバル</div>
+              <div className="text-sm mb-2">高槻キャンパス祭 2026</div>
               <div className="text-lg font-bold mb-2">
                 デジタルスタンプラリー
               </div>

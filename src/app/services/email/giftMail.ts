@@ -1,7 +1,7 @@
 import { emailService } from './email-service';
 
 export async function sendGiftEmail(user: { email: string; name: string, gift: string }): Promise<boolean> {
-  const contactEmail = process.env.CONTACT_EMAIL || 'bunfes@gmail.com';
+  const contactEmail = process.env.CONTACT_EMAIL || 'takatsukifes2026.versear@gmail.com';
   try {
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

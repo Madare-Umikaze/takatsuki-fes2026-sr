@@ -191,7 +191,7 @@ function SignUpComponen() {
             <Alert
               severity="success"
               className="mb-4"
-              sx={{ backgroundColor: "#ffcccb", color: "#ff1493" }}
+              sx={{ backgroundColor: "#ffcccb", color: "#8dd3fb" }}
             >
               {success}
             </Alert>
@@ -219,11 +219,11 @@ function SignUpComponen() {
             sx={{
               "& .MuiOutlinedInput-root": {
                 "&.Mui-focused fieldset": {
-                  borderColor: "#ff1493",
+                  borderColor: "#8dd3fb",
                 },
               },
               "& .MuiInputLabel-root.Mui-focused": {
-                color: "#ff1493",
+                color: "#8dd3fb",
               },
             }}
           />
@@ -261,11 +261,11 @@ function SignUpComponen() {
             sx={{
               "& .MuiOutlinedInput-root": {
                 "&.Mui-focused fieldset": {
-                  borderColor: "#ff1493",
+                  borderColor: "#8dd3fb",
                 },
               },
               "& .MuiInputLabel-root.Mui-focused": {
-                color: "#ff1493",
+                color: "#8dd3fb",
               },
             }}
           />
@@ -292,11 +292,11 @@ function SignUpComponen() {
             sx={{
               "& .MuiOutlinedInput-root": {
                 "&.Mui-focused fieldset": {
-                  borderColor: "#ff1493",
+                  borderColor: "#8dd3fb",
                 },
               },
               "& .MuiInputLabel-root.Mui-focused": {
-                color: "#ff1493",
+                color: "#8dd3fb",
               },
             }}
           />
@@ -309,9 +309,9 @@ function SignUpComponen() {
               disabled={isLoading}
               className="bg-pink-500 hover:bg-pink-600 py-3 normal-case text-base font-medium"
               sx={{
-                backgroundColor: "#ff1493",
+                backgroundColor: "#8dd3fb",
                 "&:hover": {
-                  backgroundColor: "#ed6ea0",
+                  backgroundColor: "#8dd3fb",
                 },
               }}
             >

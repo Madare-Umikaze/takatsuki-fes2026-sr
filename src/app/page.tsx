@@ -13,7 +13,7 @@ export default function TopPage() {
   const handleDownloadPamphlet = () => {
     try {
       // Googleドライブの共有URLからファイルIDを抽出
-      const fileId = "198LDzFbDS43bmazkS1eOKiVKBosed75e";
+      const fileId = "1anzBnQ0Jy0GPb8XL9qWDrQ-XB-OLouKd";
 
       const directDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
 
@@ -53,12 +53,12 @@ export default function TopPage() {
             component="h1"
             sx={{
               fontWeight: "bold",
-              color: "#FF1493",
+              color: "#2dacf6",
               mb: 2,
               fontSize: { xs: "2.5rem", md: "3.5rem" },
             }}
           >
-            文化フェスティバル 2026
+            高槻キャンパス祭 2026
           </Typography>
         </Box>
 
@@ -79,7 +79,7 @@ export default function TopPage() {
               left: 0,
               right: 0,
               bottom: 0,
-              backgroundColor: "#FF1493",
+              backgroundColor: "#2dacf6",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
@@ -89,7 +89,7 @@ export default function TopPage() {
               variant="h3"
               sx={{ color: "white", fontWeight: "bold", textAlign: "center" }}
             >
-              文化祭スタンプラリー
+              高槻キャンパス祭スタンプラリー
             </Typography>
           </div>
         </Box>
@@ -101,22 +101,20 @@ export default function TopPage() {
             p: { xs: 3, md: 4 },
             mb: 5,
             borderRadius: "12px",
-            border: "2px solid #FFC0CB",
+            border: "2px solid #98d2f3",
           }}
         >
           <Typography
             variant="h5"
-            sx={{ color: "#FF1493", fontWeight: "bold", mb: 2 }}
+            sx={{ color: "#2dacf6", fontWeight: "bold", mb: 2 }}
           >
-            スタンプラリーで文化祭をもっと楽しもう！
+            スタンプラリーで高槻祭をもっと楽しもう！
           </Typography>
           <Typography variant="body1" sx={{ mb: 2, lineHeight: 1.7 }}>
-            キャンパス内の様々な場所に設置されたQRコードをスキャンして、スタンプを集めよう。
-            すべてのスタンプを集めると、素敵な景品が当たるチャンス！
+            キャンパス内の様々な場所に設置されたQRコードをスキャンして、スタンプを集めよう。 すべてのスタンプを集めると、素敵な景品が当たるチャンス！
           </Typography>
           <Typography variant="body1" sx={{ mb: 2, lineHeight: 1.7 }}>
-            キャンパスを巡りながら、関西大学の文化祭をお楽しみください。
-            さあ、スタンプラリーの冒険を始めましょう！
+            キャンパスを巡りながら、高槻祭をお楽しみください。 さあ、スタンプラリーの冒険を始めましょう！
           </Typography>
         </Paper>
 
@@ -135,13 +133,13 @@ export default function TopPage() {
             startIcon={<LoginIcon />}
             onClick={() => router.push("/auth")}
             sx={{
-              backgroundColor: "#FF1493",
+              backgroundColor: "#2dacf6",
               color: "white",
               py: 1.5,
               px: 4,
               fontSize: "1.1rem",
               "&:hover": {
-                backgroundColor: "#ED6EA0", //ログイン/登録ボタン選択した時のカラー（チェリーピンク）
+                backgroundColor: "#98d2f3", //ログイン/登録ボタン選択した時のカラー（チェリーピンク）
               },
               borderRadius: "8px",
               boxShadow: "0 4px 10px rgba(255, 0, 187, 0.3)",
@@ -154,14 +152,14 @@ export default function TopPage() {
             startIcon={<DownloadIcon />}
             onClick={handleDownloadPamphlet}
             sx={{
-              color: "#FF1493",
-              borderColor: "#FF1493",
+              color: "#2dacf6",
+              borderColor: "#2dacf6",
               py: 1.5,
               px: 4,
               fontSize: "1.1rem",
               "&:hover": {
-                borderColor: "#ED6EA0", //パンフレットボタン選択した時のカラー（チェリーピンク）
-                backgroundColor: "rgba(255, 0, 187, 0.2)",
+                borderColor: "#98d2f3", //パンフレットボタン選択した時のカラー（チェリーピンク）
+                backgroundColor: "rgba(0, 63, 100, 0.2)",
               },
               borderRadius: "8px",
             }}
@@ -177,35 +175,37 @@ export default function TopPage() {
             p: 3,
             mb: 4,
             borderRadius: "12px",
-            backgroundColor: "#FEF9FB", //参加特典背景（ピンクホワイト）
-            border: "1px solid #FFC0CB", //ボーダー（ピンク）
+            backgroundColor: "#f9fbfe", //参加特典背景（ピンクホワイト）
+            border: "1px solid #98d2f3", //ボーダー（ピンク）
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
             <EmojiEventsIcon
-              sx={{ color: "#FF1493", mr: 1, fontSize: "2rem" }}
+              sx={{ color: "#2dacf6", mr: 1, fontSize: "2rem" }}
             />
             <Typography
               variant="h5"
-              sx={{ color: "#FF1493", fontWeight: "bold" }}
+              sx={{ color: "#2dacf6", fontWeight: "bold" }}
             >
               参加特典
             </Typography>
           </Box>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            • すべてのスタンプを集めると抽選で豪華景品をプレゼント！
+            • すべてのスタンプを集めると、抽選で5名様にQUOカードPay 1,000円分をプレゼント！
           </Typography>
           <Typography variant="body1" sx={{ mb: 0 }}>
-            • キャンパスを楽しく探検しながら文化祭を満喫できます
+            • キャンパスを楽しく探検しながら高槻祭を満喫できます
           </Typography>
+          <br/>
+          <p>お問い合わせメールアドレス：takatsukifes2026.versear@gmail.com</p>
         </Paper>
-        <p>お問い合わせメールアドレス：bunfes@gmail.com</p>
+        
 
         {/* フッター */}
         <Box sx={{ textAlign: "center", mt: 6, mb: 3, color: "#666" }}>
-          <Typography variant="body2">文化フェスティバル2026 運営</Typography>
+          <Typography variant="body2">高槻祭2026 運営</Typography>
           <Typography variant="body2" sx={{ mt: 1 }}>
-            スタンプラリー開発チーム
+            関西大学公認サークル Versear スタンプラリー開発チーム
           </Typography>
         </Box>
       </Container>

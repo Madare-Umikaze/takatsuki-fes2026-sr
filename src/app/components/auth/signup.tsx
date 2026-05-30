@@ -188,7 +188,7 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             {error && <Alert severity="error" className="mb-4">{error}</Alert>}
-            {success && <Alert severity="success" className="mb-4" sx={{ backgroundColor: '#fef9fb', color: '#ec3b83' }}>
+            {success && <Alert severity="success" className="mb-4" sx={{ backgroundColor: '#fef9fb', color: '#2DACF6' }}>
                 {success}
             </Alert>}
 
@@ -214,11 +214,11 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
                 sx={{
                     '& .MuiOutlinedInput-root': {
                         '&.Mui-focused fieldset': {
-                            borderColor: '#ff1493',
+                            borderColor: '#2DACF6',
                         },
                     },
                     '& .MuiInputLabel-root.Mui-focused': {
-                        color: '#ff1493',
+                        color: '#2DACF6',
                     },
                 }}
             />
@@ -256,11 +256,11 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
                 sx={{
                     '& .MuiOutlinedInput-root': {
                         '&.Mui-focused fieldset': {
-                            borderColor: '#ff1493',
+                            borderColor: '#2DACF6',
                         },
                     },
                     '& .MuiInputLabel-root.Mui-focused': {
-                        color: '#ff1493',
+                        color: '#2DACF6',
                     },
                 }}
             />
@@ -287,11 +287,11 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
                 sx={{
                     '& .MuiOutlinedInput-root': {
                         '&.Mui-focused fieldset': {
-                            borderColor: '#ff1493',
+                            borderColor: '#2DACF6',
                         },
                     },
                     '& .MuiInputLabel-root.Mui-focused': {
-                        color: '#ff1493',
+                        color: '#2DACF6',
                     },
                 }}
             />
@@ -304,9 +304,9 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
                     disabled={isLoading || !deviceReady}
                     className="bg-pink-500 hover:bg--600 py-3 normal-case text-base font-medium"
                     sx={{
-                        backgroundColor: '#ff1493',
+                        backgroundColor: '#2DACF6',
                         '&:hover': {
-                            backgroundColor: '#ed6ea0',
+                            backgroundColor: '#8dd3fb',
                         },
                     }}
                 >

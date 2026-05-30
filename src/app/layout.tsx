@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "Kansai Univ Stamp",
     template: "%s | Kansai Univ Stamp",
   },
-  description: "関西大学文化フェスティバルスタンプ企画",
+  description: "高槻祭スタンプ企画",
   metadataBase: siteMetadataBase,
   verification: {
     google: "wR5qrns93sYtbayKgnexSK_DF9yyMDBcj5b5rpNIyE4",
@@ -18,26 +18,26 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "関大文化フェス",
-    description: "関西大学文化フェスティバルスタンプ企画",
-    siteName: "関大文化フェス",
+    title: "高槻キャンパス祭 2026",
+    description: "高槻祭スタンプ企画",
+    siteName: "高槻キャンパス祭 2026",
     type: "website",
     url: "/",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image26_5.png",
         width: 1200,
         height: 1200,
-        alt: "関大文化フェス",
+        alt: "高槻キャンパス祭 2026",
       },
     ],
     locale: "ja_JP",
   },
   twitter: {
     card: "summary_large_image",
-    title: "関大文化フェス",
-    description: "関西大学文化フェスティバルスタンプ企画",
-    images: ["/og-image.png"],
+    title: "高槻キャンパス祭 2026",
+    description: "高槻祭スタンプ企画",
+    images: ["/og-image26_5.png"],
   },
 };
 

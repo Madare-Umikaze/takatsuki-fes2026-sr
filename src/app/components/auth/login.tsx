@@ -80,11 +80,11 @@ function LoginComponent({ form, handleChange }: LoginProps) {
                 sx={{
                     '& .MuiOutlinedInput-root': {
                         '&.Mui-focused fieldset': {
-                            borderColor: '#ff1493',
+                            borderColor: '#2DACF6',
                         },
                     },
                     '& .MuiInputLabel-root.Mui-focused': {
-                        color: '#ff1493',
+                        color: '#2DACF6',
                     },
                 }}
             />
@@ -120,11 +120,11 @@ function LoginComponent({ form, handleChange }: LoginProps) {
                 sx={{
                     '& .MuiOutlinedInput-root': {
                         '&.Mui-focused fieldset': {
-                            borderColor: '#ff1493',
+                            borderColor: '#2DACF6',
                         },
                     },
                     '& .MuiInputLabel-root.Mui-focused': {
-                        color: '#ff1493',
+                        color: '#2DACF6',
                     },
                 }}
             />
@@ -137,9 +137,9 @@ function LoginComponent({ form, handleChange }: LoginProps) {
                     disabled={isLoading}
                     className="bg-pink-500 hover:bg-pink-600 py-3 normal-case text-base font-medium"
                     sx={{
-                        backgroundColor: '#ff1493',
+                        backgroundColor: '#2DACF6',
                         '&:hover': {
-                            backgroundColor: '#ed6ea0',
+                            backgroundColor: '#8dd3fb',
                         },
                     }}
                 >
