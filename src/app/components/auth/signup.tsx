@@ -36,6 +36,13 @@ interface ValidationError {
     type?: string;
 }
 
+type SignUpResponse = {
+    message?: string;
+    error?: ValidationError[];
+    code?: string;
+    emailSent?: boolean;
+};
+
 function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
@@ -116,10 +123,21 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
                 newCookieUUID     // 新たに生成したUUID (あれば)
               }),
             });
-            const data = await response.json();
+            const responseText = await response.text();
+            let data: SignUpResponse = {};
+            if (responseText) {
+              try {
+                data = JSON.parse(responseText) as SignUpResponse;
+              } catch {
+                data = { message: responseText };
+              }
+            }
 
             if (!response.ok) {
-                console.log(data.message || 'アカウント作成に失敗しました');
+                const fallbackMessage = data.code === 'USER_ALREADY_EXISTS'
+                  ? 'この名前もしくはメールアドレスは既に使用されています'
+                  : 'アカウント作成に失敗しました';
+                const errorMessage = data.message || fallbackMessage;
 
                 // エラー処理
                 if (data.error && Array.isArray(data.error)) {
@@ -154,12 +172,14 @@ function SignUpComponent({ form, handleChange, setAuthType }: SignUpProps) {
                   });
                 } else {
                   // データ構造が予期しない場合は一般エラーとして表示
-                  setError(data.message || 'アカウント作成に失敗しました');
+                  setError(errorMessage);
                 }
-                console.error('サインアップエラー:', data);
+                console.warn('サインアップエラー:', data);
               } else {
                 // 成功処理 - 変更なし
-                setSuccess(`アカウントが作成され、${form.email}に確認メールを送信しました。ログインページに移動します...`);
+                setSuccess(data.emailSent
+                  ? `アカウントが作成され、${form.email}に確認メールを送信しました。ログインページに移動します...`
+                  : 'アカウントが作成されました。ログインページに移動します...');
                 console.log('サインアップ成功:', data);
 
               // 成功時に新しいUUIDをCookieに保存

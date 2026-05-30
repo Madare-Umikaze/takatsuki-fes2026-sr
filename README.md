@@ -24,6 +24,12 @@
 
 .env作成は.env.exampleを参考にしてください
 
+メール送信には Gmail API を使います。Google Cloud で Gmail API を有効化し、OAuth クライアントの
+JSON ファイル `client_secret_400536007716-ilqd4otd46i2636e2tq64ukokj9hjuh0.apps.googleusercontent.com.json`
+をプロジェクト直下に置いてください。`.env` には送信用 Gmail アカウントの `GMAIL_REFRESH_TOKEN` を
+設定してください。`EMAIL_FROM` は Gmail の送信元アドレス、または Gmail 側で許可済みの送信元
+エイリアスにしてください。
+
 ```sh
 git clone git@github.com:Madare-Umikaze/takatsuki-fes2026-sr.git
 
@@ -56,14 +62,10 @@ make [mack, win, linux]-app  # 各自のOSで[]内を変えてください
 make app
 ```
 
-でコンテナに入ってから
+でコンテナに入れます。
 
-```sh
-npm install ???
-```
-
-としてください
->(コンテナがライブラリを認識しないことがあるので)
+コンテナ起動時に `package-lock.json` と `node_modules` の状態を確認し、必要な場合は自動で
+`npm install` が実行されます。
 
 ----
 

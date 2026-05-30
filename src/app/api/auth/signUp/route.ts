@@ -29,46 +29,51 @@ const signupValideate = z.object({
 const HASHCOUNT = 10;
 
 export async function POST(req: NextRequest) {
-  console.log("処理開始");
-  const body = await req.json();
+  try {
+    console.log("処理開始");
+    const body = await req.json();
 
-  const result = signupValideate.safeParse(body);
-  if (!result.success) {
-    return NextResponse.json(
-      { message: result.error.errors, error: result.error.errors },
-      { status: 400 },
-    );
-  }
-
-  const { name, email, password, visitorId, cookieUUID, newCookieUUID } =
-    result.data;
-
-  // emailとnameで既存のユーザーをチェック
-  const existingUser = await prisma.user.findFirst({
-    where: {
-      OR: [{ email }, { name }],
-    },
-  });
-  if (existingUser) {
-    // 日本語だとRust panicになるため修正
-    return NextResponse.json({ code: "USER_ALREADY_EXISTS" }, { status: 409 });
-  }
-
-  // cookieUUID が既に登録済みかを確認
-  if (cookieUUID) {
-    const existingCookie = await prisma.cookieUUID.findUnique({
-      where: { cookieUUID },
-    });
-    if (existingCookie) {
+    const result = signupValideate.safeParse(body);
+    if (!result.success) {
       return NextResponse.json(
-        { message: "この端末ではすでにアカウントが作成されています" },
-        { status: 403 },
+        { message: "入力内容を確認してください", error: result.error.errors },
+        { status: 400 },
       );
     }
-  }
 
-  // トランザクションを使用して、ユーザーと CookieUUID を同時に登録
-  try {
+    const { name, email, password, visitorId, cookieUUID, newCookieUUID } =
+      result.data;
+
+    // emailとnameで既存のユーザーをチェック
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [{ email }, { name }],
+      },
+    });
+    if (existingUser) {
+      return NextResponse.json(
+        {
+          code: "USER_ALREADY_EXISTS",
+          message: "この名前もしくはメールアドレスは既に使用されています",
+        },
+        { status: 409 },
+      );
+    }
+
+    // cookieUUID が既に登録済みかを確認
+    if (cookieUUID) {
+      const existingCookie = await prisma.cookieUUID.findUnique({
+        where: { cookieUUID },
+      });
+      if (existingCookie) {
+        return NextResponse.json(
+          { message: "この端末ではすでにアカウントが作成されています" },
+          { status: 403 },
+        );
+      }
+    }
+
+    // トランザクションを使用して、ユーザーと CookieUUID を同時に登録
     let errorMessage = null;
 
     const createdUser = await prisma.$transaction(async (tx) => {
@@ -151,19 +156,24 @@ export async function POST(req: NextRequest) {
 
     console.log("ユーザー登録が成功しました", createdUser);
 
+    let emailSent = false;
+
     try {
-      // TypeScriptエラーを解消するために明示的な型チェック
-      await sendWelcomeEmail({
+      emailSent = await sendWelcomeEmail({
         email: createdUser.email,
         name: createdUser.name,
       });
-      console.log(`確認メールを ${createdUser.email} に送信しました`);
+      if (emailSent) {
+        console.log(`確認メールを ${createdUser.email} に送信しました`);
+      } else {
+        console.warn(`確認メールを ${createdUser.email} に送信できませんでした`);
+      }
     } catch (error) {
       console.error("確認メール送信中にエラーが発生しました:", error);
     }
 
     return NextResponse.json(
-      { message: "ユーザー登録が成功しました", user: createdUser },
+      { message: "ユーザー登録が成功しました", user: createdUser, emailSent },
       { status: 201 },
     );
   } catch (error) {
