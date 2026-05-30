@@ -22,9 +22,9 @@ import { Session } from "inspector/promises";
 // スタンプ名のみの情報（表示用）
 const stampNames = {
   1: "C棟",
-  2: "F棟/D棟前広場",
+  2: "D棟前広場",
   3: "B棟",
-  4: "E棟 ",
+  4: "E棟",
   5: "L棟 生協",
 };
 
