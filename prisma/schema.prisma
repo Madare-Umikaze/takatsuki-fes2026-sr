@@ -1,0 +1,60 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-arm64-openssl-3.0.x", "linux-arm64-openssl-1.1.x"]
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  publicId       String   @unique @default(uuid())
+  name           String   @unique
+  email          String   @unique
+  hashedPassword String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  stamps         Stamps?
+}
+
+model Stamps {
+  userId    Int      @id
+  stamp1    Boolean? @default(false)
+  stamp2    Boolean? @default(false)
+  stamp3    Boolean? @default(false)
+  stamp4    Boolean? @default(false)
+  stamp5    Boolean? @default(false)
+  inner1    Boolean  @default(false)
+  inner2    Boolean  @default(false)
+  inner3    Boolean  @default(false)
+  inner4    Boolean  @default(false)
+  inner5    Boolean  @default(false)
+  count Int @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model DeviceControl {
+  id        Int          @id @default(autoincrement())
+  visitorId String       @unique
+  counter   Int          @default(0)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  cookies   CookieUUID[]
+}
+
+model CookieUUID {
+  id              Int           @id @default(autoincrement())
+  cookieUUID      String        @unique
+  deviceControlId Int
+  createdAt       DateTime      @default(now())
+  deviceControl   DeviceControl @relation(fields: [deviceControlId], references: [id], onDelete: Cascade)
+}
+
+
+
+
+
