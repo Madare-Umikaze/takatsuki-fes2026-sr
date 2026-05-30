@@ -6,24 +6,36 @@ import { useSession } from "next-auth/react";
 
 export default function AdminStampPage() {
   type StampWithEmail = {
-    userId: number;
+    userId: number | string;
     email: string;
     stamp1: boolean | null;
     stamp2: boolean | null;
     stamp3: boolean | null;
     stamp4: boolean | null;
     stamp5: boolean | null;
+    inner1: boolean;
+    inner2: boolean;
+    inner3: boolean;
+    inner4: boolean;
+    inner5: boolean;
   };
   const [data, setData] = useState<StampWithEmail[]>([]);
   const [originalData, setOriginalData] = useState<StampWithEmail[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [searchTerm, setSearchTerm] = useState("");
+  const [rewardEnabled, setRewardEnabled] = useState(false);
+  const [rewardSaving, setRewardSaving] = useState(false);
+  const [rewardErrorMessage, setRewardErrorMessage] = useState("");
   const router = useRouter();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
 
   useEffect(() => {
+    if (status === "loading") {
+      return;
+    }
+
     if (!session || !session.user?.publicId) {
       router.push("/auth");
       return;
@@ -33,23 +45,48 @@ export default function AdminStampPage() {
       return;
     }
 
-    fetch("/api/admin/stamps")
-      .then((res) => res.json())
-      .then((res) => {
-        console.log(res);
-        setErrorMessage("");
-        if (res.status !== 200) {
-          setLoading(false);
-          setErrorMessage(res.message);
-          setTimeout(() => {
-            router.push("/dashboard");
-          }, 3000);
+    fetch("/api/admin/stamps", { credentials: "include" })
+      .then(async (response) => {
+        const res = await response.json().catch(() => null);
+        if (!response.ok || res?.status !== 200) {
+          throw new Error(res?.message ?? "スタンプ情報の取得に失敗しました");
         }
+        return res;
+      })
+      .then((res) => {
+        setErrorMessage("");
         setData(res.data);
         setOriginalData(res.data);
         setLoading(false);
+      })
+      .catch((err) => {
+        console.error(err);
+        setLoading(false);
+        setErrorMessage(err.message);
+        setTimeout(() => {
+          router.push("/dashboard");
+        }, 3000);
       });
-  }, [router, session]);
+
+    fetch("/api/admin/reward-page", { credentials: "include" })
+      .then(async (res) => {
+        const body = await res.json().catch(() => null);
+        if (!res.ok) {
+          throw new Error(body?.message ?? "設定の取得に失敗しました");
+        }
+        return body;
+      })
+      .then((res) => {
+        setRewardErrorMessage("");
+        if (res.status === 200 && res.data) {
+          setRewardEnabled(res.data.enabled);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        setRewardErrorMessage("設定の取得に失敗しました");
+      });
+  }, [ADMIN_EMAIL, router, session, status]);
 
   const handleReset = () => {
     setData(originalData);
@@ -76,6 +113,33 @@ export default function AdminStampPage() {
     setData(filteredData);
   };
 
+  const handleRewardToggle = async () => {
+    setRewardSaving(true);
+    try {
+      const nextEnabled = !rewardEnabled;
+      const response = await fetch("/api/admin/reward-page", {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ enabled: nextEnabled }),
+      });
+      const res = await response.json().catch(() => null);
+
+      if (response.ok && res?.status === 200 && res.data) {
+        setRewardEnabled(res.data.enabled);
+      } else {
+        alert(res?.message ?? "設定の更新に失敗しました");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("設定の更新に失敗しました");
+    } finally {
+      setRewardSaving(false);
+    }
+  };
+
   if (loading) return <p className="p-4">読み込み中...</p>;
 
   return errorMessage ? (
@@ -98,6 +162,30 @@ export default function AdminStampPage() {
         アカウント作成画面に移動
       </button>
       <h1 className="text-2xl font-bold mb-4">スタンプ管理画面</h1>
+      <div className="mb-5 p-4 bg-white rounded border border-gray-300">
+        <h2 className="text-lg font-bold mb-2">コンプリート特典ページ</h2>
+        <p className="text-sm text-gray-700 mb-3">
+          公開中にすると、全スタンプを集めたユーザーだけが /reward にアクセスできます。
+        </p>
+        {rewardErrorMessage && (
+          <p className="text-sm text-red-600 mb-3">{rewardErrorMessage}</p>
+        )}
+        <button
+          onClick={handleRewardToggle}
+          disabled={rewardSaving}
+          className={`px-5 py-2 rounded border-2 border-gray-soft text-white ${
+            rewardEnabled
+              ? "bg-green-600 hover:bg-green-700"
+              : "bg-gray-500 hover:bg-gray-600"
+          } disabled:opacity-60`}
+        >
+          {rewardSaving
+            ? "保存中..."
+            : rewardEnabled
+              ? "公開中"
+              : "非公開"}
+        </button>
+      </div>
       <div className="flex gap-5 pb-5">
         <button
           onClick={handleReset}

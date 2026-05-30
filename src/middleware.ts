@@ -91,6 +91,7 @@ export const config = {
   matcher: [
     // 重要なパスのみ明示的に指定
     '/dashboard',
+    '/reward',
     '/stamps',
     '/stamps/:path*',
     '/scan',

@@ -29,6 +29,13 @@ const signupValideate = z.object({
 
 const HASHCOUNT = 10;
 
+class EmailDeliveryError extends Error {
+  constructor() {
+    super("確認メールを送信できなかったため、アカウントは作成されませんでした");
+    this.name = "EmailDeliveryError";
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     console.log("処理開始");
@@ -141,6 +148,17 @@ export async function POST(req: NextRequest) {
           data: { counter: { increment: 1 } },
         });
       }
+
+      const emailSent = await sendWelcomeEmail({
+        email: user.email,
+        name: user.name,
+      });
+      if (!emailSent) {
+        console.warn(`確認メールを ${user.email} に送信できませんでした`);
+        throw new EmailDeliveryError();
+      }
+
+      console.log(`確認メールを ${user.email} に送信しました`);
       return user;
     });
 
@@ -157,27 +175,18 @@ export async function POST(req: NextRequest) {
 
     console.log("ユーザー登録が成功しました", createdUser);
 
-    let emailSent = false;
-
-    try {
-      emailSent = await sendWelcomeEmail({
-        email: createdUser.email,
-        name: createdUser.name,
-      });
-      if (emailSent) {
-        console.log(`確認メールを ${createdUser.email} に送信しました`);
-      } else {
-        console.warn(`確認メールを ${createdUser.email} に送信できませんでした`);
-      }
-    } catch (error) {
-      console.error("確認メール送信中にエラーが発生しました:", error);
-    }
-
     return NextResponse.json(
-      { message: "ユーザー登録が成功しました", user: createdUser, emailSent },
+      { message: "ユーザー登録が成功しました", user: createdUser, emailSent: true },
       { status: 201 },
     );
   } catch (error) {
+    if (error instanceof EmailDeliveryError) {
+      return NextResponse.json(
+        { message: error.message, code: "EMAIL_DELIVERY_FAILED" },
+        { status: 502 },
+      );
+    }
+
     console.error("登録中にエラーが発生しました:", error);
     return NextResponse.json(
       { message: "ユーザー登録中にエラーが発生しました" },

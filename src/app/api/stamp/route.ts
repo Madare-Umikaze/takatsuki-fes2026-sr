@@ -89,7 +89,10 @@ export async function GET() {
     const session = await getServerSession(authOptions);
 
     if (!session || !session.user?.publicId) {
-      return NextResponse.json({ message: "Unauthorized", status: 401 });
+      return NextResponse.json(
+        { message: "Unauthorized", status: 401 },
+        { status: 401 },
+      );
     }
     const publicId = session.user.publicId;
 
@@ -98,11 +101,14 @@ export async function GET() {
       include: { stamps: true },
     });
     if (!user) {
-      return NextResponse.json({
-        data: null,
-        message: "User not found",
-        status: 400,
-      });
+      return NextResponse.json(
+        {
+          data: null,
+          message: "User not found",
+          status: 404,
+        },
+        { status: 404 },
+      );
     }
     try {
       if (!user.stamps) {
@@ -114,10 +120,13 @@ export async function GET() {
         });
       }
     } catch {
-      return NextResponse.json({
-        message: "Stamps recreate missing",
-        status: 500,
-      });
+      return NextResponse.json(
+        {
+          message: "Stamps recreate missing",
+          status: 500,
+        },
+        { status: 500 },
+      );
     }
     return NextResponse.json({ data: user, status: 200 });
   } catch {
@@ -145,7 +154,10 @@ export async function POST(req: Request) {
     const session = await getServerSession(authOptions);
 
     if (!session || !session.user?.publicId) {
-      return NextResponse.json({ message: "Unauthorized", status: 401 });
+      return NextResponse.json(
+        { message: "Unauthorized", status: 401 },
+        { status: 401 },
+      );
     }
     const publicId = session.user.publicId;
     // if(publicId!=frontPublicId){
@@ -154,14 +166,23 @@ export async function POST(req: Request) {
     //有効な時間かチェック
     const now = new Date();
     if (now <= startDate || now >= endDate) {
-      return NextResponse.json({ message: "Out of time", status: 400 });
+      return NextResponse.json(
+        { message: "Out of time", status: 400 },
+        { status: 400 },
+      );
     }
     // 有効なstampIdかチェック
     if (![1, 2, 3, 4, 5].includes(stampId)) {
-      return NextResponse.json({ message: "Invalid stampId", status: 400 });
+      return NextResponse.json(
+        { message: "Invalid stampId", status: 400 },
+        { status: 400 },
+      );
     }
     if (stampPoints[stampId].password != password) {
-      return NextResponse.json({ message: "Missing password", status: 400 });
+      return NextResponse.json(
+        { message: "Missing password", status: 400 },
+        { status: 400 },
+      );
     }
     // ユーザーとStampsを取得
     const user = await client.user.findUnique({
@@ -170,7 +191,10 @@ export async function POST(req: Request) {
     });
 
     if (!user)
-      return NextResponse.json({ message: "User not found", status: 400 });
+      return NextResponse.json(
+        { message: "User not found", status: 404 },
+        { status: 404 },
+      );
     if (!user.stamps) {
       // スタンプレコードがない場合は作成
       await client.stamps.create({ data: { userId: user.id } });
@@ -180,10 +204,13 @@ export async function POST(req: Request) {
       where: { userId: user.id },
     });
     if (!stamps)
-      return NextResponse.json({
-        message: "Stamps record missing",
-        status: 500,
-      });
+      return NextResponse.json(
+        {
+          message: "Stamps record missing",
+          status: 500,
+        },
+        { status: 500 },
+      );
 
     const stampField = `stamp${stampId}` as keyof typeof stamps;
     const innerField = `inner${stampId}`;
@@ -197,10 +224,13 @@ export async function POST(req: Request) {
 
     const point = stampPoints[stampId];
     if (!point)
-      return NextResponse.json({
-        message: "Stamp point not found",
-        status: 400,
-      });
+      return NextResponse.json(
+        {
+          message: "Stamp point not found",
+          status: 400,
+        },
+        { status: 400 },
+      );
 
     const updateData: Record<string, boolean | number> = {
       [stampField]: true,

@@ -63,6 +63,12 @@ npm run db:migrate:deploy
 
 その後 Vercel にデプロイします。Vercel 側の build command は `npm run build` で、ビルド時に `prisma generate` が実行されます。
 
+### コンプリート特典の背景画像
+
+全スタンプを集めたユーザー向けのスマホ背景画像は、`public/reward-wallpaper.jpg` に配置してください。
+画像形式は JPEG とし、ファイル名は `reward-wallpaper.jpg` にしてください。
+アプリからは `/reward-wallpaper.jpg` として参照されます。
+
 ローカル環境で実行する場合（おすすめ）
 
 ```sh

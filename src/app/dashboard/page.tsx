@@ -9,11 +9,13 @@ import {
   Card,
   CardContent,
   CircularProgress,
+  Button,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import Image from "next/image";
 import DashboardHeader from "@/app/components/dashboard/header";
 import { Collections } from "@mui/icons-material";
+import DownloadIcon from "@mui/icons-material/Download";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Stamps } from "@prisma/client";
@@ -32,6 +34,7 @@ export default function DashboardPage() {
   const { status } = useSession();
   const router = useRouter();
   const [stamps, setStamps] = useState<Stamps>();
+  const [rewardCanAccess, setRewardCanAccess] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -46,6 +49,15 @@ export default function DashboardPage() {
           setStamps(json.data.stamps);
         } else {
           console.error("エラー:", json.message);
+        }
+
+        const rewardRes = await fetch("/api/reward-page", {
+          method: "GET",
+          credentials: "include",
+        });
+        const rewardJson = await rewardRes.json();
+        if (rewardRes.ok && rewardJson.data) {
+          setRewardCanAccess(rewardJson.data.canAccess);
         }
       } catch (err) {
         console.error("通信エラー:", err);
@@ -121,6 +133,32 @@ export default function DashboardPage() {
             </Box>
           </Box>
         </Paper>
+
+        {rewardCanAccess && (
+          <Card className="mb-8 shadow-sm overflow-hidden">
+            <CardContent className="p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <Box>
+                <Typography variant="h6" className="font-semibold text-gray-800">
+                  コンプリート特典
+                </Typography>
+                <Typography variant="body2" className="text-gray-600">
+                  スマホ背景画像をダウンロードできます。
+                </Typography>
+              </Box>
+              <Button
+                variant="contained"
+                startIcon={<DownloadIcon />}
+                onClick={() => router.push("/reward")}
+                sx={{
+                  backgroundColor: "#db2777",
+                  "&:hover": { backgroundColor: "#be185d" },
+                }}
+              >
+                特典ページへ
+              </Button>
+            </CardContent>
+          </Card>
+        )}
 
         <Card className="mb-8 shadow-sm overflow-hidden">
           <Box className="bg-pink-600 py-3 px-6">
