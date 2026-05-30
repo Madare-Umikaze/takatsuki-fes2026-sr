@@ -1,18 +1,18 @@
 ##########ビルド系
 init:  #新規のビルド
-	docker compose -f docker-compose.yml up -d --build
+	docker compose -f compose.yaml up -d --build
 
 init-local:
 	docker compose -f docker-compose.local.yml up -d --build
 
 build:  #キャッシュを使わないビルド,起動はしない
-	docker-compose -f docker-compose.yml build --no-cache
+	docker compose -f compose.yaml build --no-cache
 
 build-local:
-	docker-compose -f docker-compose.local.yml build --no-cache
+	docker compose -f docker-compose.local.yml build --no-cache
 
 up:  #セットアップや既存イメージの再ビルド
-	docker compose -f docker-compose.yml up -d
+	docker compose -f compose.yaml up -d
 
 up-local:
 	docker compose -f docker-compose.local.yml up -d
@@ -21,7 +21,7 @@ down:  #コンテナ削除
 	docker compose down --remove-orphans
 
 start:  #コンテナの起動
-	docker compose -f docker-compose.yml start
+	docker compose -f compose.yaml start
 
 start-local:
 	docker compose -f docker-compose.local.yml start
@@ -83,21 +83,21 @@ ps: . #現在稼働中のコンテナを表示
 ##########その他
 
 npm-dev:  #サーバーを起動(コンテナ起動時にport:3000は使われているため、あまり意味はない)
-	docker-compose exec app npm run dev
+	docker compose exec app npm run dev
 
 ##########ブラウザ表示系
 
 mac-app:  #MacOSの場合はこれでブラウザが開く
 	open http://localhost:3000
 mac-prisma:
-	docker-compose exec app npx prisma studio
+	docker compose exec app npx prisma studio
 
 linux-app:  #LinuxOSの場合はこれでブラウザが開く
 	xdg-open http://localhost:3000
 linux-prisma:
-	docker-compose exec app npx prisma studio
+	docker compose exec app npx prisma studio
 
 win-app:  #WindowsOSの場合はこれでブラウザが開く
 	start http://localhost:3000
 win-prisma:
-	docker-compose exec app npx prisma studio
+	docker compose exec app npx prisma studio
