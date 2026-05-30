@@ -25,12 +25,14 @@ function getDistance(
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/*
 const START_DATE = process.env.START_DATE;
 if (!START_DATE) {
   throw new Error("START_DATE is not defined");
 }
-const startDate = new Date(`${START_DATE}+09:00`);
-const endDate = new Date("2026-04-23T23:59:59+09:00");
+  */
+const startDate = new Date("2026-05-31T00:00:00+09:00");
+const endDate = new Date("2026-05-31T17:00:00+09:00");
 // スタンプ地点情報（仮データ）
 const stampPoints: Record<
   number,
