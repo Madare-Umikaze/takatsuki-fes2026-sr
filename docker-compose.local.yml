@@ -8,11 +8,14 @@ services:
       - "5555:5555"
     volumes:
       - ./:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
     environment:
       - NODE_ENV=development
       - NEXTAUTH_SECRET=7GLrKVb1X6lzKgnfdogjrJqZrA8UD98Be1KNJcehgjk=
       - NEXTAUTH_URL=http://localhost:3000
-      - Local_DATABASE_URL=postgres://postgres:postgres@db:5432/nextjs_auth
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/nextjs_auth
+      - DIRECT_URL=postgres://postgres:postgres@db:5432/nextjs_auth
     depends_on:
       - db
       
@@ -29,3 +32,5 @@ services:
   
 volumes:
   db_data:
+  node_modules:
+  next_cache:

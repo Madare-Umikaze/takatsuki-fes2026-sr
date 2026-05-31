@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 import { authSecret } from '@/lib/authSecret';
 
-// キャッシュ設定
+// Middleware is always executed on the Edge Runtime on Vercel.
 export const runtime = 'experimental-edge';
 
 // 重要なルートのみチェックするよう最適化
@@ -91,6 +91,7 @@ export const config = {
   matcher: [
     // 重要なパスのみ明示的に指定
     '/dashboard',
+    '/reward',
     '/stamps',
     '/stamps/:path*',
     '/scan',

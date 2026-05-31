@@ -24,6 +24,12 @@
 
 .env作成は.env.exampleを参考にしてください
 
+メール送信には Gmail API を使います。Google Cloud で Gmail API を有効化し、OAuth クライアントの
+JSON ファイル `client_secret_400536007716-ilqd4otd46i2636e2tq64ukokj9hjuh0.apps.googleusercontent.com.json`
+をプロジェクト直下に置いてください。`.env` には送信用 Gmail アカウントの `GMAIL_REFRESH_TOKEN` を
+設定してください。`EMAIL_FROM` は Gmail の送信元アドレス、または Gmail 側で許可済みの送信元
+エイリアスにしてください。
+
 ```sh
 git clone git@github.com:Madare-Umikaze/takatsuki-fes2026-sr.git
 
@@ -32,6 +38,36 @@ cd StampRally
 npm ci # エラーがでたら npm audit fix
 npx prisma generate
 ```
+
+### Vercel + Supabase へのデプロイ
+
+本番は Vercel の Node.js Runtime + Supabase Postgres を前提にしています。`src/app/api/**/route.ts` は Prisma / Gmail API / bcrypt を使うため、明示的に `runtime = "nodejs"` を指定しています。`src/middleware.ts` だけは Next.js/Vercel の仕様で Edge Runtime です。
+
+Supabase の接続文字列は以下のように設定してください。
+
+```env
+DATABASE_URL="postgresql://postgres.PROJECT_REF:PASSWORD@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+DIRECT_URL="postgresql://postgres:PASSWORD@db.PROJECT_REF.supabase.co:5432/postgres"
+```
+
+- `DATABASE_URL`: Vercel の通常実行用。Supabase の Pooler URL を入れます。
+- `DIRECT_URL`: Prisma migration 用。Supabase の Direct connection URL を入れます。
+
+Vercel の Environment Variables には `.env.example` の値を登録してください。最低限必要なのは `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `QR_PASSWORD1`〜`QR_PASSWORD5`, `NEXT_PUBLIC_ADMIN_EMAIL` です。メール送信も使う場合は `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `EMAIL_FROM`, `CONTACT_EMAIL` を追加します。OAuth JSON をそのまま登録したい場合は `GMAIL_CLIENT_SECRET_JSON` も使えます。
+
+初回またはDB変更後は、ローカルで本番DB向けの環境変数を設定してから migration を反映します。
+
+```sh
+npm run db:migrate:deploy
+```
+
+その後 Vercel にデプロイします。Vercel 側の build command は `npm run build` で、ビルド時に `prisma generate` が実行されます。
+
+### コンプリート特典の背景画像
+
+全スタンプを集めたユーザー向けのスマホ背景画像は、`public/reward-wallpaper.jpg` に配置してください。
+画像形式は JPEG とし、ファイル名は `reward-wallpaper.jpg` にしてください。
+アプリからは `/reward-wallpaper.jpg` として参照されます。
 
 ローカル環境で実行する場合（おすすめ）
 
@@ -56,14 +92,10 @@ make [mack, win, linux]-app  # 各自のOSで[]内を変えてください
 make app
 ```
 
-でコンテナに入ってから
+でコンテナに入れます。
 
-```sh
-npm install ???
-```
-
-としてください
->(コンテナがライブラリを認識しないことがあるので)
+コンテナ起動時に `package-lock.json` と `node_modules` の状態を確認し、必要な場合は自動で
+`npm install` が実行されます。
 
 ----
 

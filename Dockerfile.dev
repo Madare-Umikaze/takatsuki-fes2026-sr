@@ -9,15 +9,14 @@ WORKDIR /app
 # package.json と package-lock.json をコピー
 COPY package.json package-lock.json ./
 
-# 開発依存関係をインストール
-RUN npm install
-# RUN npm ci
-
 # Prismaスキーマをコピー
 COPY prisma ./prisma/
 
+# 開発依存関係をインストール
+RUN npm ci --ignore-scripts
+
 # Prisma Clientを生成
-RUN npx prisma generate
+RUN npm run postinstall
 
 # ソースコードをコピー
 COPY . .
@@ -25,5 +24,5 @@ COPY . .
 # ポート3000を公開
 EXPOSE 3000
 
-# 開発サーバーを実行（ホットリロード）
-CMD ["npm", "run", "dev"]
+# 依存関係を同期してから開発サーバーを実行（ホットリロード）
+CMD ["sh", "scripts/docker-dev-start.sh"]
